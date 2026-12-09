@@ -8,7 +8,6 @@ CREATE TABLE IF NOT EXISTS "members" (
 CREATE TABLE IF NOT EXISTS "books"(
     "id" INTEGER,
     "title" TEXT NOT NULL,
-    "author" TEXT NOT NULL,
     "isbn" TEXT NOT NULL,
     "genre" TEXT NOT NULL CHECK("genre" IN ('Sci-Fi','Mystery','Fantasy','History','Memoir')),
     PRIMARY KEY("id")
@@ -23,6 +22,7 @@ CREATE TABLE IF NOT EXISTS "authors"(
 CREATE TABLE IF NOT EXISTS "authored"(
     "book_id" INTEGER,
     "author_id" INTEGER,
+    PRIMARY KEY ("book_id","author_id"),
     FOREIGN KEY("book_id") REFERENCES "books"("id") ON DELETE CASCADE,
     FOREIGN KEY("author_id") REFERENCES "authors"("id") ON DELETE CASCADE
 );

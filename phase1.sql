@@ -4,16 +4,16 @@
 SELECT DISTINCT("branch") FROM "raw_loans";  
 
 -- 1. This provides the loans at each branch in a view.
-CREATE VIEW "central" AS 
+CREATE VIEW IF NOT EXISTS "central" AS 
     SELECT * FROM "raw_loans" WHERE "branch" = 'Central' ORDER BY "return_date" DESC;
 
-CREATE VIEW "eastside" AS 
+CREATE VIEW IF NOT EXISTS "eastside" AS 
     SELECT * FROM "raw_loans" WHERE "branch" = 'Eastside' ORDER BY "return_date" DESC;
 
-CREATE VIEW "riverside" AS 
+CREATE VIEW IF NOT EXISTS "riverside" AS 
     SELECT * FROM "raw_loans" WHERE "branch" = 'Riverside' ORDER BY "return_date" DESC;
 
--- 2. The query provides the title matching '%dragon%'
+-- 2. The query provides the titles matching '%dragon%'
 
 SELECT "book_title" FROM "raw_loans" WHERE "book_title" LIKE '%dragon%';
 
@@ -27,3 +27,5 @@ SELECT COUNT(*) AS "number of loans","member_name","member_email" FROM "raw_loan
 -- 5. List currently unreturned books and how many days each is out
 
 SELECT "book_title","member_name",CAST(JULIANDAY('now') - JULIANDAY("loan_date") AS INTEGER) AS "Days in Custody" FROM "raw_loans" WHERE "return_date" IS NULL;
+
+
