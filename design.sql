@@ -36,11 +36,13 @@ CREATE TABLE IF NOT EXISTS "branches"(
 );
 
 CREATE TABLE IF NOT EXISTS "loans" (
+    "id" INTEGER,
     "member_id" INTEGER,
     "book_id" INTEGER,
     "branch_id" INTEGER,
     "loan_date" NUMERIC,
     "return_date" NUMERIC CHECK(julianday("return_date") > julianday("loan_date")),
+    PRIMARY KEY("id"),
     FOREIGN KEY("member_id") REFERENCES "members"("id") ON DELETE CASCADE,
     FOREIGN KEY("book_id") REFERENCES "books"("id") ON DELETE CASCADE,
     FOREIGN KEY("branch_id") REFERENCES "branches"("id") ON DELETE CASCADE
